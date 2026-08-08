@@ -21,8 +21,8 @@ El proyecto estudia el recorrido de un pedido desde su registro hasta la fabrica
 5. [Rediseño del proceso operativo](#5-rediseño-del-proceso-operativo)
 6. [Decisiones principales](#6-decisiones-principales)
 7. [Plataforma desarrollada](#7-plataforma-desarrollada)
-8. [Resultados y alcance](#9-resultados-y-alcance)
-9. [Evidencias del proyecto](#10-evidencias-del-proyecto)
+8. [Resultados y alcance](#8-resultados-y-alcance)
+9. [Evidencias del proyecto](#9-evidencias-del-proyecto)
 
 ---
 
