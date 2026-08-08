@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100">
+  <rect width="90" height="90" x="5" y="5" rx="22" fill="#7A1F3D"/>
+  <path d="M25 66V34h10l15 19 15-19h10v32H65V49L50 67 35 49v17H25z" fill="#FFFFFF"/>
+  <text x="115" y="64" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="700" fill="#262626">MobiFlow</text>
+</svg>

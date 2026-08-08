@@ -1,0 +1,440 @@
+/* ===== Perfil Tienda (Operaciones + Pedidos) =====
+   Los badges, modales, paneles, campos y botones del detalle se reutilizan de
+   PedidosPage.css (importado en la página). Aquí solo el layout del listado:
+   encabezado, selector de vendedor, segmentados y tabla responsive. */
+
+.tienda {
+  /* Tokens del diseño de alto contraste, fijados localmente. */
+  --color-negro: #18181b;
+  --color-gris-oscuro: #3f3f46;
+  --color-gris-medio: #52525b;
+  --color-borde: #4b5563;
+  --color-fila-alternada: #f3f4f6;
+  --color-gris-encabezado: #27272a;
+  --radio-chico: 4px;
+  --radio-medio: 6px;
+  --sombra-suave: 0 1px 2px rgb(0 0 0 / 0.08);
+  --sombra-media: 0 2px 6px rgb(0 0 0 / 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  color: var(--color-gris-oscuro);
+  background: #e5e7eb;
+}
+
+/* ===== Encabezado ===== */
+
+.tienda__encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-4);
+  flex-wrap: wrap;
+}
+
+.tienda__titulo {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-negro);
+}
+
+.tienda__subtitulo {
+  margin: 0;
+  font-size: 1.0625rem;
+  color: var(--color-gris-medio);
+}
+
+/* ===== Selector fijo de vendedor ===== */
+
+.tienda__vendedor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 260px;
+}
+
+.tienda__vendedor-etiqueta {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-gris-oscuro);
+}
+
+.tienda__vendedor select {
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0 0.75rem;
+  background: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  color: var(--color-negro);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tienda__vendedor select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ===== Filtros segmentados ===== */
+
+.tienda__filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.tienda__filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tienda__filtro-etiqueta {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-gris-oscuro);
+}
+
+/* Selector segmentado HOY | ELEGIR FECHA y TODOS | CON SALDO | PAGADOS */
+
+.tienda__periodo {
+  --tienda-columnas: 2;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--tienda-columnas), minmax(0, 1fr));
+  width: 100%;
+  min-height: 52px;
+  background: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  overflow: hidden;
+}
+
+.tienda__periodo--tres {
+  --tienda-columnas: 3;
+}
+
+.tienda__periodo-indicador {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% / var(--tienda-columnas));
+  background: var(--color-rojo);
+  transition: transform 0.25s ease;
+  z-index: 0;
+}
+
+.tienda__periodo-opcion {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  min-height: 50px;
+  padding: 0 0.5rem;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--color-borde);
+  color: var(--color-negro);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color 0.25s ease, background 0.25s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tienda__periodo-opcion:last-child {
+  border-right: none;
+}
+
+.tienda__periodo-opcion:hover {
+  background: rgb(0 0 0 / 0.06);
+}
+
+.tienda__periodo-opcion--activa {
+  color: var(--color-blanco);
+}
+
+.tienda__periodo-opcion--activa:hover {
+  background: transparent;
+}
+
+/* ===== Estado: carga / error / vacío / resultado ===== */
+
+.tienda__carga {
+  padding: var(--espacio-6);
+  text-align: center;
+  font-size: 1.0625rem;
+  color: var(--color-gris-medio);
+}
+
+.tienda__error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+  padding: 0.75rem 1rem;
+  background: var(--color-blanco);
+  border: 1px solid var(--color-error);
+  border-left: 4px solid var(--color-error);
+  border-radius: var(--radio-chico);
+  color: var(--color-error);
+  font-size: 1rem;
+}
+
+.tienda__error p {
+  margin: 0;
+}
+
+.tienda__vacio {
+  padding: var(--espacio-6);
+  text-align: center;
+  font-size: 1.0625rem;
+  color: var(--color-gris-medio);
+  background: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+}
+
+.tienda__resultado {
+  padding: 0.75rem 1rem;
+  background: #dcfce7;
+  border: 1px solid #15803d;
+  border-left: 4px solid #15803d;
+  border-radius: var(--radio-chico);
+  color: #166534;
+  font-size: 1rem;
+}
+
+.tienda__resultado p {
+  margin: 0;
+}
+
+.tienda__aviso-sin-vendedor {
+  padding: 0.75rem 1rem;
+  background: #fef9c3;
+  border: 1px solid #a16207;
+  border-left: 4px solid #a16207;
+  border-radius: var(--radio-chico);
+  color: #854d0e;
+  font-size: 1rem;
+}
+
+.tienda__aviso-sin-vendedor p {
+  margin: 0;
+}
+
+/* ===== Tabla del listado ===== */
+
+.tienda__tabla-contenedor {
+  max-height: 560px;
+  overflow-y: auto;
+  border: 1px solid var(--color-negro);
+  border-radius: var(--radio-chico);
+  background: var(--color-blanco);
+}
+
+.tienda__tabla {
+  width: 100%;
+  min-width: 960px;
+  border-collapse: collapse;
+}
+
+.tienda__tabla thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-gris-encabezado);
+  color: var(--color-blanco);
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-negro);
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.tienda__tabla tbody td {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  color: var(--color-gris-oscuro);
+  border-bottom: 1px solid var(--color-gris-oscuro);
+  border-left: 1px solid var(--color-borde);
+  border-right: 1px solid var(--color-borde);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.tienda__tabla tbody tr:nth-child(even) {
+  background: var(--color-fila-alternada);
+}
+
+.tienda__tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tienda__tabla tbody tr:hover {
+  background: #e7e9ec;
+}
+
+.tienda__numero {
+  color: var(--color-negro);
+  white-space: nowrap;
+}
+
+.tienda__ver-detalle {
+  min-height: 40px;
+  padding: 0 0.875rem;
+  background: var(--color-blanco);
+  border: 1px solid var(--color-negro);
+  border-radius: var(--radio-chico);
+  color: var(--color-negro);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter var(--transicion-rapida), opacity var(--transicion-rapida);
+}
+
+.tienda__ver-detalle:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+.tienda__ver-detalle:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ===== Aviso de pago pendiente en el detalle ===== */
+
+.tienda__aviso-pago-pendiente {
+  padding: 0.75rem 1rem;
+  background: #fffbeb;
+  border: 1px solid #d97706;
+  border-left: 4px solid #d97706;
+  border-radius: var(--radio-chico);
+  color: #92400e;
+  font-size: 1rem;
+}
+
+.tienda__aviso-pago-pendiente p {
+  margin: 0;
+}
+
+/* ===== Texto del modal de confirmación de entrega ===== */
+
+.tienda__modal-texto {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--color-gris-oscuro);
+}
+
+/* ===== Acciones del detalle ===== */
+
+.tienda-detalle__acciones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+  flex-wrap: wrap;
+}
+
+/* ===== Responsive: celular ===== */
+
+@media (max-width: 760px) {
+  .tienda__encabezado {
+    flex-direction: column;
+  }
+
+  .tienda__vendedor {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .tienda__tabla-contenedor {
+    max-height: none;
+    overflow-y: visible;
+    border: none;
+  }
+
+  .tienda__tabla,
+  .tienda__tabla tbody,
+  .tienda__tabla tr,
+  .tienda__tabla td {
+    display: block;
+    width: 100%;
+  }
+
+  .tienda__tabla {
+    min-width: 0;
+  }
+
+  .tienda__tabla thead {
+    display: none;
+  }
+
+  .tienda__tabla tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-borde);
+  }
+
+  .tienda__tabla tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .tienda__tabla tbody td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--espacio-4);
+    min-width: 0;
+    padding: 0.4rem 0;
+    border: none;
+  }
+
+  .tienda__tabla tbody td > * {
+    min-width: 0;
+  }
+
+  .tienda__tabla tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--color-gris-oscuro);
+  }
+
+  .tienda__tabla tbody tr:hover {
+    background: transparent;
+  }
+
+  .tienda__tabla tbody td[data-label='Acción'] {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--espacio-2);
+  }
+
+  .tienda__tabla tbody td[data-label='Acción'] .tienda__ver-detalle {
+    width: 100%;
+  }
+
+  .tienda-detalle__acciones {
+    justify-content: stretch;
+  }
+
+  .tienda-detalle__acciones .pedidos__boton-primario,
+  .tienda-detalle__acciones .pedidos__boton-secundario {
+    width: 100%;
+  }
+}

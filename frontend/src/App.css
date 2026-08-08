@@ -1,0 +1,389 @@
+/* ===== Pantalla única centrada ===== */
+
+.login {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  background: linear-gradient(145deg, #1c1c1e 0%, #303034 100%);
+  overflow: hidden;
+}
+
+/* Textura granulada sutil sobre el fondo oscuro. */
+.login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1.4px),
+    radial-gradient(rgb(0 0 0 / 0.1) 1px, transparent 1.4px);
+  background-size: 4px 4px, 6px 6px;
+  background-position: 0 0, 2px 2px;
+  pointer-events: none;
+}
+
+.login-tarjeta {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 500px;
+  padding: 40px 32px;
+  background: var(--color-blanco);
+  border: var(--borde-suave);
+  border-radius: 20px;
+  box-shadow: 0 22px 55px rgb(0 0 0 / 0.3);
+}
+
+/* ===== Isotipo ===== */
+
+.login-isotipo {
+  display: block;
+  width: 130px;
+  height: auto;
+  margin: 0 auto var(--espacio-3);
+}
+
+.login-logo {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.login-form__cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+}
+
+.login-form__cabecera .login-titulo,
+.login-form__cabecera .login-subtitulo {
+  margin-bottom: 0;
+}
+
+/* ===== Título y subtítulo ===== */
+
+.login-titulo {
+  margin-bottom: var(--espacio-2);
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--color-rojo);
+}
+
+.login-subtitulo {
+  margin-bottom: var(--espacio-5);
+  text-align: center;
+  font-size: 16px;
+  color: var(--color-gris-oscuro);
+}
+
+/* ===== Opciones de acceso ===== */
+
+.access-options {
+  display: grid;
+  gap: 14px;
+}
+
+.access-option {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-4);
+  width: 100%;
+  min-height: 92px;
+  padding: 20px;
+  text-align: left;
+  background: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: 15px;
+  box-shadow: var(--sombra-suave);
+  transition:
+    border-color var(--transicion-normal),
+    box-shadow var(--transicion-normal),
+    background var(--transicion-normal),
+    transform var(--transicion-normal);
+}
+
+.access-option:hover {
+  border-color: var(--color-rojo);
+  background: rgb(227 6 19 / 0.03);
+  box-shadow: var(--sombra-media);
+  transform: translateY(-1px);
+}
+
+.access-option:active {
+  transform: translateY(1px);
+}
+
+.access-option__icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  color: var(--color-rojo);
+}
+
+.access-option__icono svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.access-option__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  flex: 1;
+}
+
+.access-option__titulo {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-negro);
+}
+
+.access-option__subtitulo {
+  font-size: var(--tam-chico);
+  color: var(--color-gris-oscuro);
+}
+
+.access-option__flecha {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  color: var(--color-rojo);
+  transition: transform var(--transicion-normal);
+}
+
+.access-option:hover .access-option__flecha {
+  transform: translateX(4px);
+}
+
+/* ===== Formulario ===== */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+.field label {
+  font-size: var(--tam-chico);
+  font-weight: 600;
+  color: var(--color-negro);
+}
+
+.field input {
+  width: 100%;
+  height: 52px;
+  padding: 0 0.9rem;
+  background: var(--color-blanco);
+  border: var(--borde-suave);
+  border-radius: var(--radio-chico);
+  transition: border-color var(--transicion-normal), box-shadow var(--transicion-normal);
+}
+
+.field input:hover {
+  border-color: var(--color-gris-medio);
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--color-rojo);
+  box-shadow: 0 0 0 3px rgb(227 6 19 / 0.14);
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.field input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.field-error {
+  font-size: var(--tam-chico);
+  color: var(--color-error);
+}
+
+/* Campo de contraseña con botón mostrar/ocultar */
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 2.9rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radio-chico);
+  color: var(--color-gris-medio);
+  transition: color var(--transicion-rapida), background var(--transicion-rapida);
+}
+
+.password-toggle:hover {
+  background: var(--color-fondo);
+  color: var(--color-negro);
+}
+
+.password-toggle:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.password-toggle__icono {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ===== Botones ===== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radio-chico);
+  font-weight: 600;
+  transition: background var(--transicion-normal), border-color var(--transicion-normal);
+}
+
+.btn--primario {
+  background: var(--color-rojo);
+  border: 1px solid var(--color-rojo);
+  color: var(--color-blanco);
+}
+
+.btn--primario:hover {
+  background: var(--color-rojo-oscuro);
+  border-color: var(--color-rojo-oscuro);
+}
+
+.btn--secundario {
+  background: var(--color-blanco);
+  border: var(--borde-suave);
+  color: var(--color-gris-oscuro);
+}
+
+.btn--secundario:hover {
+  border-color: var(--color-gris-medio);
+  color: var(--color-negro);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== Enlace de ayuda ===== */
+
+.ayuda {
+  align-self: center;
+  padding: var(--espacio-2);
+  background: none;
+  border: none;
+  font-size: var(--tam-chico);
+  color: var(--color-gris-medio);
+  text-decoration: underline;
+  transition: color var(--transicion-rapida);
+}
+
+.ayuda:hover {
+  color: var(--color-rojo);
+}
+
+/* ===== Mensajes ===== */
+
+.mensaje {
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: var(--radio-chico);
+  font-size: var(--tam-chico);
+}
+
+.mensaje--error {
+  background: rgb(185 28 28 / 0.08);
+  border: 1px solid rgb(185 28 28 / 0.35);
+  color: var(--color-error);
+}
+
+/* ===== Pie de la tarjeta ===== */
+
+.login-horario {
+  margin-top: var(--espacio-2);
+  padding-top: var(--espacio-4);
+  border-top: var(--borde-suave);
+  text-align: center;
+  font-size: var(--tam-chico);
+  color: var(--color-gris-medio);
+}
+
+
+/* ===== Responsive ===== */
+
+@media (max-width: 900px) {
+  .login-tarjeta {
+    width: 88%;
+    max-width: 480px;
+  }
+
+  .login-isotipo {
+    width: 112px;
+  }
+
+  .login-logo {
+    width: 250px;
+  }
+}
+
+@media (max-width: 640px) {
+  .login {
+    padding: 0;
+  }
+
+  .login-tarjeta {
+    width: calc(100% - 32px);
+    max-width: 100%;
+    padding: 24px 22px;
+  }
+
+  .login-isotipo {
+    width: 92px;
+  }
+
+  .login-logo {
+    width: 205px;
+  }
+
+  .login-titulo {
+    font-size: 26px;
+  }
+}

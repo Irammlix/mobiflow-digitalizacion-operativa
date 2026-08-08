@@ -1,0 +1,214 @@
+/* ===== Reportes (Administrador) ===== */
+
+.reportes {
+  /* Tokens del diseño de alto contraste, fijados localmente para no
+     depender de los valores globales restaurados de las demás pantallas. */
+  --color-negro: #18181b;
+  --color-gris-oscuro: #3f3f46;
+  --color-gris-medio: #52525b;
+  --color-borde: #4b5563;
+  --radio-chico: 4px;
+  --radio-medio: 6px;
+  --radio-grande: 6px;
+  --color-gris-encabezado: #3d3d3d;
+  --sombra-suave: 0 1px 2px rgb(0 0 0 / 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  color: var(--color-gris-oscuro);
+  background: #e5e7eb;
+}
+
+/* ===== Encabezado ===== */
+
+.reportes__encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-4);
+  flex-wrap: wrap;
+}
+
+.reportes__titulo {
+  margin: 0 0 2px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-negro);
+}
+
+.reportes__subtitulo {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-gris-oscuro);
+}
+
+/* ===== Panel ===== */
+
+.reportes__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  max-width: 720px;
+  width: 100%;
+  background: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-medio);
+  box-shadow: var(--sombra-suave);
+  padding: var(--espacio-5);
+}
+
+.reportes__panel-titulo {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-gris-encabezado);
+  border: 1px solid var(--color-negro);
+  border-radius: var(--radio-chico);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-blanco);
+}
+
+/* ===== Radios pequeños ===== */
+
+.reportes__radio {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-4);
+  flex-wrap: wrap;
+}
+
+.reportes__radio-opcion {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 48px;
+  font-size: 1rem;
+  color: var(--color-gris-oscuro);
+  cursor: pointer;
+}
+
+.reportes__radio-opcion input[type='radio'] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--color-rojo);
+  cursor: pointer;
+}
+
+.reportes__radio-opcion input[type='radio']:disabled {
+  cursor: not-allowed;
+}
+
+.reportes__radio-opcion--activa {
+  font-weight: 600;
+  color: var(--color-negro);
+}
+
+/* ===== Rango de fechas ===== */
+
+.reportes__rango {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-4);
+  max-width: 460px;
+}
+
+.reportes__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.reportes__etiqueta {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-gris-oscuro);
+}
+
+.reportes__input {
+  min-height: 48px;
+  width: 100%;
+  padding: 0 0.75rem;
+  font-size: 1rem;
+  color: var(--color-negro);
+  background: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  transition: border-color var(--transicion-rapida), box-shadow var(--transicion-rapida);
+}
+
+.reportes__input:focus {
+  outline: none;
+  border-color: var(--color-rojo);
+  box-shadow: 0 0 0 2px var(--color-rojo);
+}
+
+.reportes__input:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+
+/* ===== Error y nota ===== */
+
+.reportes__error {
+  margin: 0;
+  color: var(--color-error);
+  font-size: 1rem;
+}
+
+.reportes__nota {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-gris-oscuro);
+}
+
+/* ===== Acciones ===== */
+
+.reportes__acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  flex-wrap: wrap;
+}
+
+.reportes__boton-primario {
+  min-height: 48px;
+  padding: 0 1.25rem;
+  background: var(--color-rojo);
+  border: 1px solid var(--color-rojo);
+  border-radius: var(--radio-chico);
+  color: var(--color-blanco);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background var(--transicion-normal), border-color var(--transicion-normal);
+}
+
+.reportes__boton-primario:hover:not(:disabled) {
+  background: var(--color-rojo-oscuro);
+  border-color: var(--color-rojo-oscuro);
+}
+
+.reportes__boton-primario:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ===== Responsive: celular ===== */
+
+@media (max-width: 760px) {
+  .reportes__radio {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .reportes__rango {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+
+  .reportes__acciones .reportes__boton-primario {
+    width: 100%;
+  }
+}
